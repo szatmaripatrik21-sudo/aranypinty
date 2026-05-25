@@ -1,0 +1,170 @@
+.gallery {
+  padding: 64px 0 0;
+  background: var(--ivory-deep);
+  border-top: 1px solid var(--border);
+
+  @media (max-width: 768px) {
+    padding: 60px 0 0;
+  }
+}
+
+.gallery__header {
+  text-align: center;
+  margin-bottom: 48px;
+  padding: 0 24px;
+
+  @media (max-width: 768px) {
+    margin-bottom: 32px;
+  }
+}
+
+/* ─── Desktop grid ─── */
+.gallery__desktop {
+  display: none;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+
+  @media (min-width: 769px) {
+    display: block;
+  }
+}
+
+/*
+  Editorial moodboard layout (3 cols, 3 rows):
+  Col: |   1.6fr   |  1fr  |  1fr  |
+  R1:  | tablefood (r1-2) | interior2 (c2-3) |
+  R2:  | tablefood (r1-2) | food1 | drink     |
+  R3:  | interior3 (c1-2) | food2             |
+  (food3 hidden — already shown in hero strip)
+*/
+.gallery__grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  grid-auto-rows: 240px;
+  gap: 12px;
+}
+
+.gallery__item {
+  overflow: hidden;
+  border-radius: 6px;
+  cursor: default;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &:hover img { transform: scale(1.06); }
+
+  /* food1 — small mid-right */
+  &--0 {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  /* tablefulloffood — BIG editorial hero */
+  &--1 {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+
+  /* food2 — bottom right */
+  &--2 {
+    grid-column: 3;
+    grid-row: 3;
+  }
+
+  /* interior2 — wide atmospheric top-right */
+  &--3 {
+    grid-column: 2 / 4;
+    grid-row: 1;
+  }
+
+  /* drink — small bottom-right mid */
+  &--4 {
+    grid-column: 3;
+    grid-row: 2;
+  }
+
+  /* food3 — hidden (shown in hero strip) */
+  &--5 {
+    display: none;
+  }
+
+  /* interior3 — wide bottom-left */
+  &--6 {
+    grid-column: 1 / 3;
+    grid-row: 3;
+  }
+}
+
+/* ─── Mobile scroll ─── */
+.gallery__mobile {
+  display: block;
+  position: relative;
+
+  @media (min-width: 769px) {
+    display: none;
+  }
+}
+
+.gallery__mobile-scroll {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 0 16px 60px;
+
+  &::-webkit-scrollbar { display: none; }
+}
+
+.gallery__mobile-item {
+  flex: 0 0 72vw;
+  max-width: 270px;
+  aspect-ratio: 3 / 4;
+  border-radius: 2px;
+  overflow: hidden;
+  scroll-snap-align: start;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.gallery__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-70%);
+  z-index: 10;
+  width: 40px;
+  height: 40px;
+  background: rgba(250, 248, 243, 0.92);
+  border: 1px solid var(--border);
+  color: var(--purple-ink);
+  cursor: pointer;
+  font-size: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: var(--purple-ink);
+    color: white;
+    border-color: var(--purple-ink);
+  }
+
+  &--prev { left: 6px; }
+  &--next { right: 6px; }
+}

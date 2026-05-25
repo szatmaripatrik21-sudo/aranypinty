@@ -1,0 +1,129 @@
+.featured-food {
+  /* 88px strip offset + 144px card height = 232px visual bottom of strip.
+     148px gives ~84px breathing room between strip and section header. */
+  padding: 148px 24px 68px;
+  background: var(--ivory-paper);
+  position: relative;
+
+  @media (max-width: 768px) {
+    /* Food strip is hidden on mobile — standard top padding */
+    padding: 56px 0 60px;
+  }
+}
+
+.featured-food__header {
+  text-align: center;
+  margin-bottom: 44px;
+  padding: 0 24px;
+
+  @media (max-width: 768px) {
+    margin-bottom: 36px;
+  }
+}
+
+.featured-food__subtitle {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--text);
+  margin-top: 8px;
+}
+
+/* Desktop: 3-column grid, first card slightly larger */
+.featured-food__grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr 1fr;
+
+    .food-card--large {
+      grid-column: 1 / 3;
+    }
+  }
+
+  @media (max-width: 768px) {
+    display: flex;
+    overflow-x: auto;
+    gap: 14px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 0 16px 20px;
+    margin: 0;
+
+    &::-webkit-scrollbar { display: none; }
+  }
+}
+
+.food-card {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 36px rgba(107, 74, 122, 0.09), 0 2px 8px rgba(0,0,0,0.04);
+  transition: transform 0.40s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.40s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 60px rgba(139, 69, 53, 0.14), 0 6px 16px rgba(0,0,0,0.07);
+  }
+
+  @media (max-width: 768px) {
+    flex: 0 0 76vw;
+    max-width: 300px;
+    scroll-snap-align: start;
+  }
+}
+
+.food-card__image {
+  width: 100%;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.55s ease;
+  }
+
+  .food-card:hover & img { transform: scale(1.05); }
+
+  /* Large first card gets a taller image */
+  .food-card--large & {
+    aspect-ratio: 4 / 5;
+
+    @media (max-width: 1024px) {
+      aspect-ratio: 16 / 9;
+    }
+  }
+}
+
+.food-card__content {
+  padding: 22px 24px 26px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  h3 {
+    font-family: var(--serif);
+    font-size: 21px;
+    color: var(--walnut-brown);
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  p {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.65;
+  }
+}

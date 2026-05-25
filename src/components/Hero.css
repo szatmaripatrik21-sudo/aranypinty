@@ -1,0 +1,419 @@
+/* ══════════════════════════════════════════════════════
+   Hero — photographic Budapest salon, text over image
+   ══════════════════════════════════════════════════════ */
+
+/* ─── Section wrapper ──────────────────────────────── */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  /* Nav is transparent and overlays the hero — no padding-top needed */
+}
+
+/* ─── Background image ─────────────────────────────── */
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hero__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 28%;
+  animation: heroZoom 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes heroZoom {
+  from { transform: scale(1.06); }
+  to   { transform: scale(1.00); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__bg img { animation: none; }
+}
+
+/* ─── Gradient overlay ─────────────────────────────── */
+/* Left-side vignette only — darkens enough to read text.
+   Right 50–60% stays fully photographic.                */
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(28, 20, 16, 0.52)  0%,
+    rgba(28, 20, 16, 0.34) 28%,
+    rgba(28, 20, 16, 0.12) 48%,
+    rgba(28, 20, 16, 0.02) 70%,
+    transparent            100%
+  );
+}
+
+/* Narrow soft fade at the very bottom */
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: linear-gradient(to bottom, transparent, rgba(250, 248, 243, 0.70));
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* ─── Inner layout ─────────────────────────────────── */
+.hero__inner {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  /* Top clears the transparent nav; bottom leaves room for scroll hint */
+  padding: clamp(96px, 14vh, 160px) clamp(36px, 9vw, 140px) clamp(72px, 10vh, 110px);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+/* ─── Text wrapper (no card, no box) ───────────────── */
+.hero__card {
+  position: relative;
+  max-width: 520px;
+  width: 100%;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+/* Remove inner ornamental frame */
+.hero__card::before {
+  display: none;
+}
+
+/* ─── Text elements — ivory over the photo ─────────── */
+
+/* Handwritten neighborhood label */
+.hero__location-label {
+  display: block;
+  font-family: var(--handwrite);
+  color: rgba(235, 215, 185, 0.90);
+  font-size: 19px;
+  margin-bottom: 6px;
+  letter-spacing: 0.03em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+/* Main title — warm ivory */
+.hero__title {
+  font-family: var(--serif);
+  font-size: clamp(46px, 5.4vw, 76px);
+  font-weight: 400;
+  letter-spacing: 0.07em;
+  color: #fdf8f0;
+  line-height: 1.1;
+  margin: 0 0 18px;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.38);
+}
+
+/* Thin decorative rule */
+.hero__rule {
+  width: 52px;
+  height: 1px;
+  background: linear-gradient(to right, rgba(255, 252, 245, 0.55), transparent);
+  margin-bottom: 18px;
+}
+
+/* Italic subtitle — soft ivory */
+.hero__subtitle {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 17px;
+  color: rgba(255, 248, 235, 0.93);
+  line-height: 1.58;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.32);
+}
+
+/* Supporting description */
+.hero__description {
+  font-family: var(--sans);
+  font-size: 14px;
+  color: rgba(255, 248, 235, 0.82);
+  line-height: 1.70;
+  margin-bottom: 28px;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.28);
+}
+
+/* ─── CTA buttons ──────────────────────────────────── */
+.hero__buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+/* ─── Info meta strip ──────────────────────────────── */
+.hero__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: var(--serif);
+  font-size: 13px;
+  font-style: italic;
+  color: rgba(235, 220, 200, 0.78);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.30);
+  margin-bottom: 6px;
+}
+
+.hero__meta-dot {
+  color: rgba(235, 220, 200, 0.45);
+  font-style: normal;
+}
+
+.hero__hours-note {
+  font-family: var(--sans);
+  font-size: 11.5px;
+  color: rgba(235, 220, 200, 0.58);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+.hero__order-hint {
+  font-family: var(--sans);
+  font-size: 11px;
+  color: rgba(235, 220, 200, 0.46);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.22);
+  letter-spacing: 0.02em;
+  margin: 5px 0 0;
+
+  a {
+    color: rgba(235, 220, 200, 0.60);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(235, 220, 200, 0.18);
+    transition: color 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+      color: rgba(255, 248, 235, 0.86);
+      border-color: rgba(255, 248, 235, 0.38);
+    }
+  }
+}
+
+.hero-btn {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  border-radius: 100px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.26s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.26s cubic-bezier(0.4, 0, 0.2, 1),
+              background  0.26s ease;
+}
+
+/* Primary — warm burgundy pill, strong against photo */
+.hero-btn--primary {
+  background: var(--warm-accent);
+  color: var(--ivory-light);
+  padding: 13px 32px;
+  box-shadow:
+    0 4px 18px rgba(139, 69, 53, 0.45),
+    0 2px 8px  rgba(0, 0, 0, 0.22);
+
+  &:hover {
+    background: #753828;
+    transform: translateY(-2px);
+    box-shadow:
+      0 9px 28px rgba(139, 69, 53, 0.50),
+      0 3px 12px rgba(0, 0, 0, 0.26);
+  }
+}
+
+/* Secondary — ivory border + ivory text over photo */
+.hero-btn--secondary {
+  background: transparent;
+  color: rgba(255, 252, 245, 0.95);
+  border: 1.5px solid rgba(255, 252, 245, 0.72);
+  padding: 11.5px 30px;
+
+  &:hover {
+    background: rgba(255, 252, 245, 0.12);
+    border-color: rgba(255, 252, 245, 0.95);
+    transform: translateY(-2px);
+  }
+}
+
+/* ─── Food preview strip ────────────────────────────── */
+/* Overlaps 88px into the FeaturedFood section           */
+.hero__food-strip {
+  position: absolute;
+  bottom: -88px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  gap: 20px;
+  max-width: 860px;
+  width: calc(100% - 104px);
+}
+
+.food-preview-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+
+.food-preview-card__img {
+  width: 100%;
+  height: 144px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: white;
+  box-shadow:
+    0 14px 40px rgba(20, 12, 8, 0.20),
+    0 4px 12px  rgba(0, 0, 0, 0.10);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+}
+
+/* Intentional slight rotations */
+.food-preview-card:nth-child(1) .food-preview-card__img { transform: rotate(-1.5deg); }
+.food-preview-card:nth-child(2) .food-preview-card__img { transform: rotate(0.4deg);  }
+.food-preview-card:nth-child(3) .food-preview-card__img { transform: rotate(1.8deg);  }
+
+@media (hover: hover) {
+  .food-preview-card:nth-child(1):hover .food-preview-card__img { transform: rotate(-1.5deg) scale(1.04); }
+  .food-preview-card:nth-child(2):hover .food-preview-card__img { transform: rotate(0.4deg)  scale(1.04); }
+  .food-preview-card:nth-child(3):hover .food-preview-card__img { transform: rotate(1.8deg)  scale(1.04); }
+}
+
+.food-preview-card__label {
+  font-family: var(--serif);
+  font-size: 13px;
+  font-style: italic;
+  color: var(--walnut-brown);
+  opacity: 0.80;
+  letter-spacing: 0.02em;
+}
+
+/* Entry animation is handled by motion/react (see Hero.jsx) */
+
+/* ─── Scroll hint ──────────────────────────────────── */
+.hero__scroll-hint {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: rgba(253, 248, 240, 0.44);
+  pointer-events: none;
+  animation: scrollHintFloat 2.4s ease-in-out infinite;
+}
+
+.hero__scroll-hint svg {
+  display: block;
+}
+
+@keyframes scrollHintFloat {
+  0%, 100% { transform: translateX(-50%) translateY(0);   opacity: 0.44; }
+  50%       { transform: translateX(-50%) translateY(7px); opacity: 0.22; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__scroll-hint { animation: none; }
+}
+
+/* ══════════════════════════════════════════════════════
+   Mobile
+   ══════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .hero {
+    min-height: 100svh;
+    min-height: 100vh;
+    align-items: flex-end;
+  }
+
+  .hero__scroll-hint { display: none; }
+
+  .hero__bg img {
+    object-position: 50% 18%;
+  }
+
+  /* Stronger bottom darkening on mobile — text reads without a card box */
+  .hero__overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(28, 20, 16, 0.0)  0%,
+      rgba(28, 20, 16, 0.14) 38%,
+      rgba(28, 20, 16, 0.55) 68%,
+      rgba(28, 20, 16, 0.74) 100%
+    );
+  }
+
+  .hero::after {
+    display: none;
+  }
+
+  .hero__inner {
+    padding: 72px 22px 48px;
+    align-items: flex-end;
+  }
+
+  /* No card box on mobile either */
+  .hero__card {
+    max-width: 100%;
+    background: transparent;
+    padding: 0;
+    box-shadow: none;
+    border: none;
+
+    &::before { display: none; }
+  }
+
+  .hero__location-label { font-size: 17px; }
+
+  .hero__title {
+    font-size: clamp(36px, 9.5vw, 52px);
+    margin-bottom: 12px;
+  }
+
+  .hero__rule   { margin-bottom: 14px; }
+  .hero__subtitle   { font-size: 15px; }
+  .hero__description { font-size: 13px; margin-bottom: 26px; }
+
+  .hero-btn { font-size: 13.5px; }
+  .hero-btn--primary   { padding: 11px 24px; }
+  .hero-btn--secondary { padding: 9.5px 22px; }
+
+  .hero__meta,
+  .hero__hours-note,
+  .hero__order-hint { display: none; }
+
+  .hero__food-strip { display: none; }
+}

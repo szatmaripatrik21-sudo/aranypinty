@@ -1,0 +1,50 @@
+.mobile-cta {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 99;
+  background: var(--ivory-paper);
+  border-top: 1px solid var(--border);
+  padding: 12px 12px 16px;
+  display: none;
+
+  @media (max-width: 768px) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s ease;
+    border: none;
+    font-family: var(--sans);
+    letter-spacing: 0.03em;
+  }
+
+  .cta-menu {
+    background: var(--deep-blue);
+    color: white;
+
+    &:active { background: #2c3644; }
+  }
+
+  .cta-location {
+    background: var(--gold-brass);
+    color: white;
+
+    &:active { background: #a07f5d; }
+  }
+}
+
+@media (max-width: 768px) {
+  body { padding-bottom: 80px; }
+}
